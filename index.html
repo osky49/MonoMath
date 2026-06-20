@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>MonoMath Interactivo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+
+<style>
+
+#breadcrumb{
+
+position:fixed;
+
+top:20px;
+
+right:95px;
+
+background:#1e293b;
+
+padding:10px 20px;
+
+border-radius:15px;
+
+color:white;
+
+font-size:14px;
+
+z-index:9999;
+
+box-shadow:0 5px 15px rgba(0,0,0,.3);
+
+}
+
+
+table{
+
+width:100%;
+
+display:block;
+
+overflow-x:auto;
+
+white-space:nowrap;
+
+}
+
+th,td{
+
+padding:35px;
+
+border:1px solid #475569;
+
+text-align:center;
+
+}
+
+tr:nth-child(even){
+
+background:#334155;
+
+}
+
+
+
+
+/* ===== MODO OSCURO PREMIUM ===== */
+
+.dark{
+background:#020617;
+color:white;
+}
+
+.toggleDark{
+
+position:fixed;
+top:20px;
+right:20px;
+
+width:60px;
+height:60px;
+
+border:none;
+border-radius:50%;
+
+background:#f59e0b;
+color:white;
+
+font-size:25px;
+
+cursor:pointer;
+
+z-index:9999;
+}
+
+/* ===== DASHBOARD ===== */
+
+.dashboard{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+margin-top:30px;
+
+}
+
+.stat{
+
+background:#334155;
+
+padding:25px;
+
+border-radius:20px;
+
+text-align:center;
+
+}
+
+.stat h3{
+
+font-size:2rem;
+
+color:#60a5fa;
+
+}
+
+/* ===== INSIGNIAS ===== */
+
+.badges{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:15px;
+
+margin-top:30px;
+
+}
+
+.badge{
+
+background:#7c3aed;
+
+padding:15px;
+
+border-radius:15px;
+
+font-weight:bold;
+
+}
+
+/* ===== CERTIFICADO ===== */
+
+.certificado{
+
+background:white;
+
+color:black;
+
+padding:50px;
+
+border-radius:20px;
+
+max-width:900px;
+
+margin:auto;
+
+text-align:center;
+
+}
+
+.certificado h1{
+
+font-size:3rem;
+
+margin-bottom:20px;
+
+}
+
+.certificado h2{
+
+color:#2563eb;
+
+margin-bottom:20px;
+
+}
+
+/* ===== CRONÓMETRO ===== */
+
+.timer{
+
+font-size:2rem;
+
+text-align:center;
+
+margin:20px;
+
+color:#10b981;
+
+font-weight:bold;
+
+}
+
+/* ===== EFECTO GLASS ===== */
+
+.glass{
+
+backdrop-filter:blur(15px);
+
+background:
+rgba(255,255,255,.1);
+
+border:
+1px solid rgba(255,255,255,.1);
+
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+overflow-x:hidden;
+}
+
+:root{
+--primario:#2563eb;
+--secundario:#7c3aed;
+--exito:#10b981;
+--oscuro:#0f172a;
+--card:#1e293b;
+}
+
+header{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+background:
+linear-gradient(
+135deg,
+#2563eb,
+#7c3aed
+);
+}
+
+.logo{
+font-size:90px;
+margin-bottom:20px;
+animation:flotar 3s infinite;
+}
+
+@keyframes flotar{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
+header h1{
+font-size:4rem;
+margin-bottom:15px;
+}
+
+header h2{
+font-weight:300;
+margin-bottom:30px;
+}
+
+.btn{
+padding:15px 35px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+font-size:18px;
+background:white;
+color:#2563eb;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+.seccion{
+display:none;
+padding:50px;
+min-height:100vh;
+}
+
+.activa{
+display:block;
+}
+
+.card{
+background:#1e293b;
+padding:30px;
+border-radius:20px;
+margin:20px auto;
+max-width:1000px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.card h2{
+margin-bottom:20px;
+color:#60a5fa;
+}
+
+.meta{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.item{
+background:#334155;
+padding:15px;
+border-radius:12px;
+}
+
+.barra{
+width:100%;
+height:20px;
+background:#334155;
+border-radius:50px;
+overflow:hidden;
+margin-top:20px;
+}
+
+.progreso{
+height:100%;
+width:0%;
+background:#10b981;
+transition:1s;
+}
+
+input,select{
+width:100%;
+padding:15px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+}
+
+.pregunta{
+background:#334155;
+padding:20px;
+border-radius:15px;
+margin:20px 0;
+}
+
+.opcion{
+padding:10px;
+margin-top:10px;
+background:#475569;
+border-radius:10px;
+cursor:pointer;
+}
+
+.opcion:hover{
+background:#64748b;
+}
+
+.resultado{
+font-size:2rem;
+text-align:center;
+margin-top:30px;
+}
+
+footer{
+padding:40px;
+text-align:center;
+background:#020617;
+}
+
+.contenedorProgreso{
+margin-bottom:20px;
+}
+
+.barraProgreso{
+
+height:25px;
+
+background:#334155;
+
+border-radius:50px;
+
+overflow:hidden;
+
+}
+
+.avanceProgreso{
+
+height:100%;
+
+width:10%;
+
+background:linear-gradient(
+90deg,
+#10b981,
+#22c55e
+);
+
+transition:.5s;
+
+}
+
+#textoProgreso{
+
+margin-top:10px;
+
+font-weight:bold;
+
+text-align:center;
+
+}
+
+
+/*Animación de Celebración*/
+
+.explosion{
+
+animation:
+explosion 1s ease;
+
+}
+
+@keyframes explosion{
+
+0%{
+transform:scale(.5);
+opacity:0;
+}
+
+100%{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+.confeti{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+pointer-events:none;
+
+font-size:40px;
+
+animation:
+caer 3s linear;
+
+}
+
+@keyframes caer{
+
+0%{
+transform:
+translateY(-100px);
+}
+
+100%{
+transform:
+translateY(100vh);
+}
+
+}
+
+
+#loader{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:#0f172a;
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+font-size:3rem;
+
+z-index:99999;
+
+}
+
+#sidebar{
+
+position:fixed;
+
+top:0;
+left:-260px;
+
+width:250px;
+height:100vh;
+
+overflow-y:auto;
+
+background:#020617;
+
+padding:20px;
+
+transition:.4s;
+
+z-index:9999;
+
+box-shadow:0 0 25px rgba(0,0,0,.5);
+
+}
+
+#sidebar.activo{
+
+left:0;
+
+}
+
+#sidebar h3{
+
+margin-top:60px;
+
+margin-bottom:20px;
+
+color:white;
+
+text-align:center;
+
+}
+
+#sidebar button{
+
+width:100%;
+
+padding:14px;
+
+margin-bottom:10px;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+
+#btnMenu{
+
+position:fixed;
+
+top:20px;
+left:20px;
+
+width:55px;
+height:55px;
+
+border:none;
+
+border-radius:50%;
+
+background:#2563eb;
+
+color:white;
+
+font-size:24px;
+
+cursor:pointer;
+
+z-index:10000;
+
+box-shadow:0 5px 15px rgba(0,0,0,.3);
+
+}
+
+
+
+
+
+
+/* ==========================
+   DISEÑO RESPONSIVE
+========================== */
+
+@media (max-width: 992px){
+
+header h1{
+font-size:3rem;
+}
+
+header h2{
+font-size:1.2rem;
+}
+
+.card{
+padding:20px;
+margin:15px;
+}
+
+.certificado{
+padding:30px;
+}
+
+.dashboard{
+grid-template-columns:1fr;
+}
+
+.meta{
+grid-template-columns:1fr;
+}
+
+}
+
+
+/* TABLETS */
+
+@media (max-width: 768px){
+
+.seccion{
+padding:80px;
+}
+
+.logo{
+font-size:70px;
+}
+
+header h1{
+font-size:2.5rem;
+}
+
+header h2{
+font-size:1rem;
+}
+
+.btn{
+width:100%;
+margin-top:10px;
+}
+
+.card{
+padding:15px;
+}
+
+.certificado h1{
+font-size:2rem;
+}
+
+.certificado h2{
+font-size:1.5rem;
+}
+
+.timer{
+font-size:1.5rem;
+}
+
+#breadcrumb{
+
+left:80px;
+right:90px;
+
+font-size:11px;
+
+overflow:hidden;
+white-space:nowrap;
+text-overflow:ellipsis;
+
+}
+
+}
+
+
+/* CELULARES */
+
+@media (max-width: 576px){
+
+header{
+padding:20px;
+}
+
+.logo{
+font-size:60px;
+}
+
+header h1{
+font-size:2rem;
+}
+
+header h2{
+font-size:.9rem;
+}
+
+.card{
+padding:12px;
+}
+
+.certificado{
+padding:20px;
+}
+
+.certificado h1{
+font-size:1.6rem;
+}
+
+.certificado h2{
+font-size:1.2rem;
+}
+
+.meta{
+grid-template-columns:1fr;
+}
+
+.dashboard{
+grid-template-columns:1fr;
+}
+
+.stat h3{
+font-size:1.5rem;
+}
+
+.badges{
+flex-direction:column;
+}
+
+.badge{
+text-align:center;
+}
+
+#btnMenu{
+
+width:50px;
+height:50px;
+
+font-size:20px;
+
+}
+
+.toggleDark{
+
+width:50px;
+height:50px;
+
+font-size:20px;
+
+}
+
+#breadcrumb{
+
+top:25px;
+
+left:80px;
+right:80px;
+
+font-size:11px;
+
+text-align:center;
+
+}
+
+#sidebar{
+
+width:220px;
+
+
+
+}
+
+table{
+
+font-size:12px;
+
+}
+
+th,td{
+
+padding:8px;
+
+}
+
+}
+
+
+@media print{
+
+#sidebar,
+#btnMenu,
+.toggleDark,
+#breadcrumb,
+footer{
+
+display:none;
+
+}
+
+.certificado{
+
+width:100%;
+
+box-shadow:none;
+
+margin:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<button
+class="toggleDark"
+onclick="darkMode()">
+
+🌙
+
+</button>
+
+
+<nav id="breadcrumb">
+
+Inicio
+
+</nav>
+
+<div id="loader">
+
+<h1>
+
+🧮 MonoMath
+
+</h1>
+
+</div>
+
+<button id="btnMenu" onclick="toggleMenu()">
+☰
+</button>
+
+
+
+<div id="sidebar">
+
+<h3>📚 Menú</h3>
+
+<button onclick="mostrar('bienvenida')">
+🏠 Inicio
+</button>
+
+<button onclick="mostrar('leccion')">
+📖 Lección
+</button>
+
+<button onclick="mostrar('evaluacion')">
+📝 Evaluación
+</button>
+
+<button onclick="mostrar('dashboard')">
+📊 Panel de Estudiante
+</button>
+
+<button onclick="mostrar('ranking')">
+🏆 Ranking
+</button>
+
+<button onclick="mostrar('reflexion')">
+💡 Reflexión Pedagógica
+</button>
+
+<button onclick="mostrar('certificado')">
+🎓 Certificado
+</button>
+
+
+
+</div>
+
+
+<header id="inicio">
+
+<div class="logo">🧮</div>
+
+<h1>MonoMath Interactivo</h1>
+
+<h2>
+Aprendizaje de la División de Monomios
+</h2>
+
+<button class="btn" onclick="mostrar('bienvenida')">
+Comenzar
+</button>
+
+</header>
+
+<section id="bienvenida" class="seccion">
+
+<div class="card">
+
+<h2>Bienvenido</h2>
+
+<p>
+Este recurso educativo digital fue diseñado para estudiantes de grado 8° con el propósito de fortalecer el aprendizaje de la división de monomios mediante actividades interactivas.
+</p>
+
+<br>
+
+<h3>Integrantes</h3>
+
+<ul>
+
+<li>Óscar E. Monterroza Escorcia</li>
+
+<li>Claudia P. Gil Rodríguez</li>
+
+<li>Fabián D. Arrieta Díaz</li>
+
+<li>Santiago Cuadrado Puentes</li>
+
+</ul>
+
+<br>
+
+<input
+type="text"
+id="nombre"
+placeholder="Escribe tu nombre">
+
+<br><br>
+
+<button class="btn"
+onclick="mostrar('objetivos')">
+Continuar
+</button>
+
+</div>
+
+</section>
+
+<section id="objetivos" class="seccion">
+
+<div class="card">
+
+<h2>Objetivos de Aprendizaje</h2>
+
+<ul>
+
+<li>Identificar monomios.</li>
+
+<li>Aplicar reglas de división.</li>
+
+<li>Resolver ejercicios algebraicos.</li>
+
+<li>Evaluar conocimientos adquiridos.</li>
+
+</ul>
+
+<div class="barra">
+<div
+class="progreso"
+id="barra">
+</div>
+</div>
+
+<br>
+
+<button class="btn"
+onclick="mostrar('lom')">
+Siguiente
+</button>
+
+</div>
+
+</section>
+
+<section id="lom" class="seccion">
+
+<div class="card">
+
+<h2>Metadatos IEEE LOM</h2>
+
+<div class="meta">
+
+<div class="item">
+Título:
+MonoMath Interactivo
+</div>
+
+<div class="item">
+Área:
+Matemáticas
+</div>
+
+<div class="item">
+Nivel:
+Secundaria
+</div>
+
+<div class="item">
+Grado:
+8°
+</div>
+
+<div class="item">
+Idioma:
+Español
+</div>
+
+<div class="item">
+Duración:
+45 minutos
+</div>
+
+</div>
+
+<br>
+
+<button class="btn"
+onclick="mostrar('scorm')">
+Continuar
+</button>
+
+</div>
+
+</section>
+
+<section id="scorm" class="seccion">
+
+<div class="card">
+
+<h2>📈 Seguimiento SCORM</h2>
+
+<p>
+Estado:
+<span id="estadoScorm">
+No iniciado
+</span>
+</p>
+
+<p>
+Intentos:
+<span id="intentosScorm">
+0
+</span>
+</p>
+
+<p>
+Progreso:
+<span id="progresoScorm">
+0%
+</span>
+</p>
+
+<p>
+Tiempo invertido:
+<span id="tiempoScorm">
+00:00
+</span>
+</p>
+
+<p>
+Calificación:
+<span id="notaScorm">
+Pendiente
+</span>
+</p>
+
+<br>
+
+<button class="btn"
+onclick="iniciarScorm()">
+
+Iniciar Seguimiento
+
+</button>
+
+<button class="btn"
+onclick="mostrar('evaluacion')">
+
+Ir a Evaluación
+
+</button>
+
+</div>
+
+</section>
+
+<section id="leccion" class="seccion">
+
+<div class="card">
+
+<h2>Lección Interactiva</h2>
+
+<p>
+
+Ejemplo 1:
+
+</p>
+
+<h3>
+
+12x⁴ ÷ 3x² = 4x²
+
+</h3>
+
+<br>
+
+<p>
+
+Se dividen coeficientes y se restan exponentes.
+
+</p>
+
+<br>
+
+<h3>
+
+15a⁵b³ ÷ 5a²b = 3a³b²
+
+</h3>
+
+<br></br>
+
+
+<button class="btn"
+onclick="mostrar('evaluacion')">
+
+Ir a Evaluación
+
+</button>
+
+<button class="btn" onclick="mostrar('inicio')">
+Comenzar de Nuevo
+</button>
+
+
+</div>
+
+</section>
+
+<section id="evaluacion" class="seccion">
+
+<div class="contenedorProgreso">
+
+<div class="barraProgreso">
+
+<div
+id="progresoPreguntas"
+class="avanceProgreso">
+
+</div>
+
+</div>
+
+
+
+<p id="textoProgreso">
+
+Pregunta 1 de 10
+
+</p>
+
+</div>
+
+
+<div
+class="timer"
+id="timer">
+
+05:00
+
+</div>
+
+<div class="card">
+
+<h2>Evaluación Final</h2>
+
+<div id="contenedorPregunta"></div>
+
+<br>
+
+<button
+id="btnSiguiente"
+class="btn"
+onclick="siguientePregunta()">
+
+Siguiente
+
+</button>
+
+<button class="btn"
+onclick="mostrar('dashboard')">
+
+Mi Progreso
+
+</button>
+
+
+
+<button
+class="btn"
+onclick="reiniciarEvaluacion()">
+
+Reiniciar
+
+</button>
+
+</div>
+
+
+
+<div
+class="resultado"
+id="resultado">
+</div>
+
+</div>
+
+</section>
+
+
+
+<section
+id="dashboard"
+class="seccion">
+
+<div class="card glass">
+
+<h2>
+Panel del Estudiante
+</h2>
+
+<div class="dashboard">
+
+<div class="stat">
+
+<h3 id="puntaje">
+0
+</h3>
+
+<p>Puntos</p>
+
+</div>
+
+<div class="stat">
+
+<h3 id="nivel">
+1
+</h3>
+
+<p>Nivel</p>
+
+</div>
+
+<div class="stat">
+
+<h3 id="aciertos">
+0
+</h3>
+
+<p>Aciertos</p>
+
+</div>
+
+</div>
+
+<br>
+
+<button class="btn"
+onclick="mostrar('ranking')">
+
+Ver Ranking
+
+</button>
+
+
+<button
+class="btn"
+onclick="exportarResultados()">
+
+Descargar Resultados
+
+</button>
+
+
+<button class="btn" onclick="mostrar('inicio')">
+Comenzar de Nuevo
+</button>
+
+
+</div>
+
+<div class="card">
+
+<h2>
+
+Insignias Ganadas
+
+</h2>
+
+<div
+class="badges"
+id="badges">
+
+</div>
+
+</div>
+
+</section>
+
+
+<section id="felicitacion" class="seccion">
+
+<div class="card explosion">
+
+<h1>🎉 ¡Felicidades!</h1>
+
+<h2>Has completado la evaluación</h2>
+
+<p>
+Tus resultados han sido procesados correctamente.
+</p>
+
+<br>
+
+<button class="btn"
+onclick="mostrar('certificado')">
+
+Ver Certificado
+
+</button>
+
+</div>
+
+</section>
+
+<section id="certificado"
+class="seccion">
+
+<div class="certificado">
+
+<h1>
+
+CERTIFICADO
+
+</h1>
+
+<h2>
+
+MonoMath Interactivo
+
+</h2>
+
+<p>
+
+Se certifica que
+
+</p>
+
+<h2
+id="nombreCertificado">
+
+Estudiante
+
+</h2>
+
+<p>
+
+Completó satisfactoriamente el recurso educativo digital.
+
+</p>
+
+<br>
+
+<p>
+
+Desarrollado por:
+
+</p>
+
+<p>
+
+Óscar E. Monterroza Escorcia
+
+<br>
+
+Claudia P. Gil Rodríguez
+
+<br>
+
+Fabián D. Arrieta Díaz
+
+<br>
+
+Santiago Cuadrado Puentes
+
+</p>
+
+<br>
+
+<h3
+id="notaCertificado">
+
+5.0
+
+</h3>
+
+<p id="nivelCertificado"></p>
+
+<p id="fechaCertificado"></p>
+
+<button
+class="btn"
+onclick="window.print()">
+
+Imprimir Certificado
+
+</button>
+
+<br><br>
+
+<button
+class="btn"
+onclick="mostrar('reflexion')">
+
+💡 Ver Reflexión Pedagógica
+
+</button>
+
+</div>
+
+</section>
+
+<section
+id="ranking"
+class="seccion">
+
+<div class="card">
+
+<h2>
+
+🏆 Ranking de Estudiantes
+
+</h2>
+
+<table
+id="tablaRanking">
+
+</table>
+
+<br></br>
+
+<button class="btn" onclick="mostrar('inicio')">
+Comenzar de Nuevo
+</button>
+
+
+
+</div>
+
+</section>
+
+<section id="estadisticas" class="seccion">
+
+<div class="card">
+
+<h2>📊 Estadísticas de Desempeño</h2>
+
+<canvas id="graficaResultados"></canvas>
+
+<br>
+
+<button class="btn"
+onclick="mostrar('ranking')">
+
+Ver Ranking
+
+</button>
+
+</div>
+
+</section>
+
+
+<section id="reflexion" class="seccion">
+
+<div class="card">
+
+<h2>
+
+Reflexión Pedagógica
+
+</h2>
+
+<p>
+
+Este recurso digital promueve el aprendizaje activo mediante ejercicios interactivos, retroalimentación inmediata y evaluación formativa, favoreciendo el desarrollo del pensamiento algebraico en estudiantes de grado octavo.
+
+</p>
+
+</div>
+
+</section>
+
+
+<footer>
+
+MonoMath Interactivo 2026
+
+<br><br>
+
+Maestría en Recursos Digitales Aplicados a la Educación
+
+<br>
+
+Asignatura:
+Recursos Educativos Digitales
+
+<br>
+
+Grupo de trabajo:
+
+<br>
+
+Óscar E. Monterroza Escorcia
+
+<br>
+
+Claudia P. Gil Rodríguez
+
+<br>
+
+Fabián D. Arrieta Díaz
+
+<br>
+
+Santiago Cuadrado Puentes
+
+</footer>
+
+<script>
+
+
+
+
+
+const preguntas=[
+
+{
+pregunta:"12x⁴ ÷ 3x²",
+respuesta:"4x²",
+opciones:[
+"4x²",
+"3x²",
+"4x⁴",
+"6x²"
+]
+},
+
+{
+pregunta:"15a⁵ ÷ 5a²",
+respuesta:"3a³",
+opciones:[
+"3a³",
+"5a³",
+"3a²",
+"15a³"
+]
+},
+
+{
+pregunta:"20m⁶ ÷ 4m²",
+respuesta:"5m⁴",
+opciones:[
+"5m⁴",
+"4m⁴",
+"5m²",
+"20m⁴"
+]
+},
+
+{
+pregunta:"18y⁷ ÷ 6y³",
+respuesta:"3y⁴",
+opciones:[
+"3y⁴",
+"6y⁴",
+"3y³",
+"12y⁴"
+]
+},
+
+{
+pregunta:"16b⁵ ÷ 8b²",
+respuesta:"2b³",
+opciones:[
+"2b³",
+"8b³",
+"2b²",
+"4b³"
+]
+},
+
+{
+pregunta:"24p⁶ ÷ 6p²",
+respuesta:"4p⁴",
+opciones:[
+"4p⁴",
+"6p⁴",
+"4p²",
+"24p⁴"
+]
+},
+
+{
+pregunta:"14k⁴ ÷ 7k",
+respuesta:"2k³",
+opciones:[
+"2k³",
+"7k³",
+"2k²",
+"14k³"
+]
+},
+
+{
+pregunta:"9x⁵ ÷ 3x",
+respuesta:"3x⁴",
+opciones:[
+"3x⁴",
+"3x⁵",
+"6x⁴",
+"9x⁴"
+]
+},
+
+{
+pregunta:"30a⁷ ÷ 5a²",
+respuesta:"6a⁵",
+opciones:[
+"6a⁵",
+"5a⁵",
+"6a²",
+"30a⁵"
+]
+},
+
+{
+pregunta:"21m⁵ ÷ 7m²",
+respuesta:"3m³",
+opciones:[
+"3m³",
+"7m³",
+"3m²",
+"21m³"
+]
+}
+
+];
+
+let preguntaActual = 0;
+
+let respuestasCorrectas = 0;
+
+let respuestaSeleccionada = null;
+
+let intentoScorm = 0;
+
+let tiempoInicio = null;
+
+
+function cargarPregunta(){
+
+let p = preguntas[preguntaActual];
+
+let html = `
+
+<div class="pregunta">
+
+<h3>
+
+Pregunta ${preguntaActual+1} de ${preguntas.length}
+
+</h3>
+
+<br>
+
+<p>
+
+${p.pregunta}
+
+</p>
+
+<br>
+
+`;
+
+p.opciones.forEach(op=>{
+
+html += `
+
+<div
+class="opcion"
+onclick="seleccionarRespuesta(this,'${op}')">
+
+${op}
+
+</div>
+
+`;
+
+});
+
+html += "</div>";
+
+document
+.getElementById("contenedorPregunta")
+.innerHTML = html;
+
+actualizarBarra();
+
+let porcentaje =
+
+Math.round(
+
+((preguntaActual+1)
+
+/ preguntas.length)
+
+*100
+
+);
+
+document
+.getElementById("progresoScorm")
+.innerHTML=
+
+porcentaje+"%";
+
+}
+
+
+function seleccionarRespuesta(elemento,respuesta){
+
+document
+.querySelectorAll(".opcion")
+.forEach(o=>{
+
+o.style.background="#475569";
+
+});
+
+elemento.style.background="#10b981";
+
+respuestaSeleccionada = respuesta;
+
+}
+
+
+function siguientePregunta(){
+
+if(!respuestaSeleccionada){
+
+alert(
+"Debes seleccionar una respuesta"
+);
+
+return;
+
+}
+
+let correcta =
+
+preguntas[preguntaActual]
+.respuesta;
+
+if(
+respuestaSeleccionada === correcta
+){
+
+respuestasCorrectas++;
+
+sonidoCorrecto();
+
+}else{
+
+sonidoError();
+
+}
+
+preguntaActual++;
+
+respuestaSeleccionada = null;
+
+if(
+preguntaActual < preguntas.length
+){
+
+cargarPregunta();
+
+}else{
+
+calificarFinal();
+
+}
+
+}
+
+function mostrar(id){
+
+document
+.querySelectorAll('.seccion')
+.forEach(sec=>sec.style.display='none');
+
+document
+.getElementById('inicio')
+.style.display='none';
+
+document
+.getElementById(id)
+.style.display='block';
+
+/* Barra de progreso de objetivos */
+
+if(id==="objetivos"){
+
+document
+.getElementById("barra")
+.style.width="25%";
+
+}
+
+/* Breadcrumb */
+
+let nombres = {
+
+bienvenida:"🏠 Bienvenida",
+
+objetivos:"🎯 Objetivos de Aprendizaje",
+
+lom:"📋 Metadatos IEEE LOM",
+
+scorm:"📈 Seguimiento SCORM",
+
+leccion:"📖 Lección Interactiva",
+
+evaluacion:"📝 Evaluación Final",
+
+dashboard:"📊 Dashboard del Estudiante",
+
+ranking:"🏆 Ranking",
+
+certificado:"🎓 Certificado",
+
+reflexion:"💡 Reflexión Pedagógica"
+
+};
+
+document
+.getElementById("breadcrumb")
+.innerHTML=
+
+nombres[id] || "MonoMath Interactivo";
+
+/* Evaluación */
+
+if(id==="evaluacion"){
+
+preguntaActual=0;
+
+respuestasCorrectas=0;
+
+respuestaSeleccionada=null;
+
+cargarPregunta();
+
+}
+
+/* Cerrar menú */
+
+let menu =
+document.getElementById("sidebar");
+
+if(menu){
+
+menu.classList.remove("activo");
+
+}
+
+}
+
+
+function calificarFinal(){
+
+let definitiva =
+
+(
+(respuestasCorrectas /
+preguntas.length)
+*5
+).toFixed(1);
+
+let estudiante =
+document.getElementById("nombre").value;
+
+
+let tiempoFinal =
+new Date();
+
+let segundos =
+
+Math.floor(
+
+(tiempoFinal - tiempoInicio)
+
+/1000
+
+);
+
+let minutos =
+
+Math.floor(segundos/60);
+
+let restante =
+
+segundos%60;
+
+document
+.getElementById("tiempoScorm")
+.innerHTML=
+
+String(minutos)
+.padStart(2,"0")
+
++":"
+
++
+
+String(restante)
+.padStart(2,"0");
+
+
+document
+.getElementById("resultado")
+.innerHTML=
+
+`
+
+<h2>${estudiante}</h2>
+
+<p>
+Calificación:
+${definitiva}/5.0
+</p>
+
+<p>
+
+${mensajeMotivacional(
+parseFloat(definitiva)
+)}
+
+</p>
+
+
+<p>
+Aciertos:
+${respuestasCorrectas}
+de
+${preguntas.length}
+</p>
+
+`;
+
+document
+.getElementById("puntaje")
+.innerHTML=
+respuestasCorrectas*100;
+
+document
+.getElementById("aciertos")
+.innerHTML=
+respuestasCorrectas;
+
+let nivel=
+calcularNivel(
+respuestasCorrectas*100
+);
+
+document
+.getElementById("nivel")
+.innerHTML=
+nivel;
+
+document
+.getElementById("nivelCertificado")
+.innerHTML=
+"Nivel Alcanzado: "+nivel;
+
+document
+.getElementById("nombreCertificado")
+.innerHTML=
+estudiante;
+
+document
+.getElementById("notaCertificado")
+.innerHTML=
+"Calificación Final: "
++
+definitiva
++
+"/5.0";
+
+document
+.getElementById("notaScorm")
+.innerHTML=
+definitiva+"/5.0";
+
+
+document
+.getElementById("estadoScorm")
+.innerHTML=
+"Completado";
+
+document
+.getElementById("progresoScorm")
+.innerHTML=
+"100%";
+
+
+
+document
+.getElementById("fechaCertificado")
+.innerHTML=
+
+"Fecha: "
+
++
+
+new Date()
+.toLocaleDateString();
+
+guardarRanking(
+estudiante,
+definitiva
+);
+
+generarGrafica();
+
+
+if(definitiva>=3){
+
+agregarInsignia(
+"🏆 Experto en Monomios"
+);
+
+}
+
+if(definitiva>=4){
+
+agregarInsignia(
+"🥇 Maestro del Álgebra"
+);
+
+}
+
+if(definitiva==5){
+
+agregarInsignia(
+"👑 Leyenda Matemática"
+);
+
+}
+
+
+lanzarConfeti();
+
+mostrar("felicitacion");
+
+setTimeout(()=>{
+
+mostrar("certificado");
+
+},4000);
+
+
+
+
+
+}
+
+/* ===== MODO OSCURO ===== */
+
+function darkMode(){
+
+document.body
+.classList.toggle("dark");
+
+}
+
+/* ===== CRONÓMETRO ===== */
+
+
+
+let tiempo=300;
+
+setInterval(()=>{
+
+let min=
+Math.floor(tiempo/60);
+
+let seg=
+tiempo%60;
+
+if(document.getElementById("timer")){
+
+document.getElementById("timer")
+.innerHTML=
+
+String(min).padStart(2,"0")
+
++":"
+
++
+
+String(seg).padStart(2,"0");
+
+}
+
+if(tiempo>0){
+
+tiempo--;
+
+}
+
+},1000);
+
+/* ===== INSIGNIAS ===== */
+
+function agregarInsignia(texto){
+
+let badge=
+
+document.createElement("div");
+
+badge.className="badge";
+
+badge.innerHTML=texto;
+
+document
+.getElementById("badges")
+.appendChild(badge);
+
+
+
+}
+
+/* CALCULAR NIVEL*/
+
+function calcularNivel(puntos){
+
+if(puntos>=1000)
+return "Maestro Algebraico";
+
+if(puntos>=700)
+return "Experto";
+
+if(puntos>=400)
+return "Avanzado";
+
+return "Aprendiz";
+
+}
+
+
+//========================
+//FUNCIÓN GUARDAR RANKING
+//========================
+
+function guardarRanking(nombre,nota){
+
+let ranking=
+
+JSON.parse(
+
+localStorage.getItem("ranking")
+
+)||[];
+
+ranking.push({
+
+nombre:nombre,
+
+nota:nota
+
+});
+
+ranking.sort(
+
+(a,b)=>b.nota-a.nota
+
+);
+
+localStorage.setItem(
+
+"ranking",
+
+JSON.stringify(ranking)
+
+);
+
+mostrarRanking();
+
+}
+
+function mostrarRanking(){
+
+let ranking=
+
+JSON.parse(
+
+localStorage.getItem("ranking")
+
+)||[];
+
+let tabla=`
+
+<tr>
+
+<th>#</th>
+
+<th>Estudiante</th>
+
+<th>Nota</th>
+
+</tr>
+
+`;
+
+ranking.forEach((e,i)=>{
+
+tabla+=`
+
+<tr>
+
+<td>${i+1}</td>
+
+<td>${e.nombre}</td>
+
+<td>${e.nota}</td>
+
+</tr>
+
+`;
+
+});
+
+document
+.getElementById("tablaRanking")
+.innerHTML=
+
+tabla;
+
+}
+
+
+function reiniciarEvaluacion(){
+
+preguntaActual=0;
+
+respuestasCorrectas=0;
+
+respuestaSeleccionada=null;
+
+cargarPregunta();
+
+}
+
+
+function lanzarConfeti(){
+
+let c=
+document.createElement("div");
+
+c.className="confeti";
+
+c.innerHTML=
+"🎉 🎊 🎉 🎊 🎉";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+
+c.remove();
+
+},3000);
+
+}
+
+function exportarResultados(){
+
+let datos=`
+
+Nombre:
+${document.getElementById("nombre").value}
+
+Aciertos:
+${respuestasCorrectas}
+
+`;
+
+let blob=
+new Blob([datos]);
+
+let a=
+document.createElement("a");
+
+a.href=
+URL.createObjectURL(blob);
+
+a.download=
+"Resultados.txt";
+
+a.click();
+
+}
+
+
+
+//========================
+//FUNCIÓN SONIDO
+//=========================
+
+function sonidoCorrecto(){
+
+document
+.getElementById("ok")
+.play();
+
+}
+
+function sonidoError(){
+
+document
+.getElementById("error")
+.play();
+
+}
+
+
+
+
+document
+.getElementById("estadoScorm")
+.innerHTML=
+"Completado";
+
+document
+.getElementById("progresoScorm")
+.innerHTML=
+"100%";
+
+function actualizarBarra(){
+
+let porcentaje=
+
+((preguntaActual+1)
+
+/
+
+preguntas.length)
+
+*100;
+
+document
+.getElementById(
+"progresoPreguntas"
+)
+.style.width=
+
+porcentaje+"%";
+
+document
+.getElementById(
+"textoProgreso"
+)
+.innerHTML=
+
+"Pregunta "
+
++(preguntaActual+1)
+
++" de "
+
++preguntas.length;
+
+}
+
+
+
+
+function mensajeMotivacional(nota){
+
+if(nota>=4.5)
+return "🌟 Excelente desempeño.";
+
+if(nota>=4)
+return "👏 Muy buen trabajo.";
+
+if(nota>=3)
+return "👍 Buen esfuerzo.";
+
+return "📚 Sigue practicando.";
+}
+
+
+function generarGrafica(){
+
+const ctx =
+document.getElementById(
+'graficaResultados'
+);
+
+new Chart(ctx,{
+
+type:'doughnut',
+
+data:{
+
+labels:[
+'Aciertos',
+'Errores'
+],
+
+datasets:[{
+
+data:[
+respuestasCorrectas,
+preguntas.length-respuestasCorrectas
+]
+
+}]
+
+}
+
+});
+
+}
+
+
+function toggleMenu(){
+
+document
+.getElementById("sidebar")
+.classList
+.toggle("activo");
+
+}
+
+function iniciarScorm(){
+
+intentoScorm++;
+
+tiempoInicio = new Date();
+
+document
+.getElementById("estadoScorm")
+.innerHTML=
+"En progreso";
+
+document
+.getElementById("intentosScorm")
+.innerHTML=
+intentoScorm;
+
+document
+.getElementById("progresoScorm")
+.innerHTML=
+"10%";
+
+alert(
+"Seguimiento SCORM iniciado"
+);
+
+}
+
+window.onload=function(){
+
+mostrarRanking();
+
+}
+
+
+
+window.addEventListener(
+"load",
+()=>{
+
+setTimeout(()=>{
+
+document
+.getElementById("loader")
+.style.display="none";
+
+},1500);
+
+});
+
+
+</script>
+
+
+<audio id="ok">
+
+<source src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg">
+
+</audio>
+
+<audio id="error">
+
+<source src="https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg">
+
+</audio>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</body>
+</html>
+
